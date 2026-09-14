@@ -1144,7 +1144,8 @@ footer {
 
 @media screen and (min-width: 1024px) {
   body {
-    display: block;
+    display: grid;
+    place-items: center;
     padding: 22px;
   }
 
