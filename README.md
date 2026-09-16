@@ -99,4 +99,4 @@ Separação entre a estrutura da interface, a estilização visual e a lógica p
 
 **XAN**
 
-[GitHub](https://github.com/xampsdev) · [Portfólio](https://alexandrexan.github.io/projetos-do-xan/)
+[GitHub](https://github.com/xampsdev) · [Portfólio](https://xampsdev.github.io/projetos-do-xan/)
