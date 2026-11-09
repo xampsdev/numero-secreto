@@ -9,7 +9,7 @@ A versão 2.0 evoluiu a proposta original com uma interface mais elaborada, dife
 ## Preview
 
 <p align="center">
-  <img src="./previa/ns20.png" alt="Preview do Número Secreto 2.0" width="400">
+  <img src="https://github.com/user-attachments/assets/28a96a74-9bca-4261-a1c3-73c5a67e6802" alt="Demonstração da aplicação" height="450">
 </p>
 
 ## Demonstração
