@@ -10,7 +10,7 @@ Jogo web interativo de adivinhação numérica com estética inspirada na era 16
 ## Preview
 
 ![Preview Desktop](./previa/ns-desktop.png)
-![Preview Mobile](./previa/ns-mobile.png)
+<!--![Preview Mobile](./previa/ns-mobile.png)-->
 
 ---
 
@@ -85,3 +85,11 @@ Jogo web interativo de adivinhação numérica com estética inspirada na era 16
 ├── index.html
 ├── package.json
 └── vite.config.ts
+
+```
+
+Autor
+
+Desenvolvido por Alexandre Araujo Pereira (XAN)
+
+GitHub: https://github.com/xampsdev
