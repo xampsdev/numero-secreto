@@ -1,253 +1,42 @@
-﻿<!doctype html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Um jogo simples e interativo de adivinhação de números, onde o jogador tenta descobrir um número secreto. Com dicas, histórico de tentativas e um fundo animado para tornar a experiência mais divertida!"
+      content="Número Secreto 3.0 — Edição Arcade 16-Bit. Desafie o Cofre Mágico, use o radar dinâmico e descubra o número secreto antes que seus corações acabem!"
     />
+    <meta property="og:title" content="Número Secreto 3.0 — Edição 16-Bit Arcade" />
     <meta
-      name="keywords"
-      content="HTML, CSS, JavaScript, jogo, adivinhação, números, 1 a 50"
+      property="og:description"
+      content="Desafie o Cofre Mágico neste jogo retrô 16-bit de dedução numérica com áudio chiptune e radar dinâmico."
     />
     <meta name="author" content="Alexandre Xan" />
+    <meta name="theme-color" content="#0f0f1b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NumSecreto" />
 
-    <title>Número Secreto 2.0 - Por Xan</title>
+    <title>Número Secreto 3.0 — Edição 16-Bit Arcade</title>
 
-    <meta name="theme-color" content="#030605" />
-    <link rel="icon" type="image/x-icon" href="imgverxan/favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="imgverxan/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="imgverxan/favicon-16x16.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="imgverxan/apple-touch-icon.png"
-    />
-    <link rel="manifest" href="imgverxan/site.webmanifest" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
 
-    <link rel="stylesheet" href="nsstylexan.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <main class="app">
-      <header class="topbar"></header>
-
-      <section class="hero panel" aria-labelledby="tituloJogo">
-        <div class="hero-content">
-          <span class="eyebrow">Desafio lógico</span>
-          <h1 id="tituloJogo">Número <span>Secreto</span></h1>
-          <h2>O número secreto está entre 1 e 50. Tente adivinhar!</h2>
-          <button class="hero-button" type="button">Jogar</button>
-        </div>
-      </section>
-
-      <section class="panel how-to" aria-labelledby="comoJogarTitulo">
-        <h3 id="comoJogarTitulo">Como jogar</h3>
-        <ul class="steps">
-          <li>
-            <span class="step-icon">01</span>
-            <p>O jogo escolhe um número secreto dentro da dificuldade atual.</p>
-          </li>
-          <li>
-            <span class="step-icon">02</span>
-            <p>Digite seu palpite e envie para testar sua lógica.</p>
-          </li>
-          <li>
-            <span class="step-icon">03</span>
-            <p>A cada tentativa, descubra se o número é maior ou menor.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section
-        class="panel difficulty-panel"
-        aria-labelledby="dificuldadeTitulo"
-      >
-        <div class="panel-heading">
-          <h3 id="dificuldadeTitulo">Escolha a dificuldade</h3>
-          <span class="badge-dificuldade" id="badgeDificuldade">MÉDIO</span>
-        </div>
-
-        <div class="dificuldade">
-          <label for="dificuldadeSelect">Dificuldade</label>
-          <select id="dificuldadeSelect">
-            <option value="20">Fácil (1–20)</option>
-            <option value="50" selected>Médio (1–50)</option>
-            <option value="100">Difícil (1–100)</option>
-            <option value="200">Insano (1–200)</option>
-          </select>
-
-          <div class="difficulty-cards" aria-label="Escolha a dificuldade">
-            <button
-              class="difficulty-card difficulty-card--easy"
-              type="button"
-              data-difficulty="20"
-            >
-              <span class="difficulty-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  fill="none"
-                  stroke="#22c55e"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                  ></polygon>
-                </svg>
-              </span>
-              <strong>Fácil</strong>
-              <span>1 a 20</span>
-              <small>Menos opções.</small>
-            </button>
-
-            <button
-              class="difficulty-card difficulty-card--medium is-active"
-              type="button"
-              data-difficulty="50"
-            >
-              <span class="difficulty-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  fill="none"
-                  stroke="#3b82f6"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polygon
-                    points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"
-                  ></polygon>
-                </svg>
-              </span>
-              <strong>Médio</strong>
-              <span>1 a 50</span>
-              <small>Desafio clássico.</small>
-            </button>
-
-            <button
-              class="difficulty-card difficulty-card--hard"
-              type="button"
-              data-difficulty="100"
-            >
-              <span class="difficulty-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  fill="none"
-                  stroke="#eab308"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polygon
-                    points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
-                  ></polygon>
-                </svg>
-              </span>
-              <strong>Difícil</strong>
-              <span>1 a 100</span>
-              <small>Mais risco.</small>
-            </button>
-
-            <button
-              class="difficulty-card difficulty-card--insane"
-              type="button"
-              data-difficulty="200"
-            >
-              <span class="difficulty-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  fill="none"
-                  stroke="#ef4444"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M9 12h.01M15 12h.01M10 16c.5.5 1.5.5 2 0M19 11.5a7 7 0 0 0-14 0c0 2.5 2 4.5 2 6.5v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2c0-2 2-4 2-6.5Z"
-                  />
-                </svg>
-              </span>
-              <strong>Insano</strong>
-              <span>1 a 200</span>
-              <small>Sem margem.</small>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel game-panel" aria-labelledby="palpiteTitulo">
-        <div class="panel-heading">
-          <h3 id="palpiteTitulo">Seu palpite</h3>
-          <span class="contador">Tentativas: 0</span>
-        </div>
-
-        <div class="localNumero">
-          <label class="sr-only" for="NumeroSecreto">Digite seu palpite</label>
-          <input
-            type="number"
-            name="NumeroSecreto"
-            id="NumeroSecreto"
-            min="1"
-            max="50"
-            step="1"
-            inputmode="numeric"
-            aria-label="Digite seu palpite"
-            placeholder="?"
-          />
-        </div>
-
-        <button class="botao">Adivinhar</button>
-
-        <div class="status-bar">
-          <span class="historico-label">Histórico</span>
-          <span class="historico">—</span>
-        </div>
-      </section>
-
-      <section class="panel result-panel" aria-labelledby="resultadoTitulo">
-        <div class="panel-heading">
-          <h3 id="resultadoTitulo">Resultado</h3>
-        </div>
-        <p class="resultado" role="status" aria-live="polite"></p>
-        <button class="botao-recomecar" id="botaoRecomecar">
-          Jogar novamente
-        </button>
-      </section>
-
-      <footer>
-        <p class="created-by">
-          Criado por
-          <a href="https://github.com/xampsdev" target="_blank" rel="noreferrer"
-            >XAN</a
-          >
-        </p>
-        <p class="copyright">
-          Número Secreto 2.0 - Todos os direitos reservados ©
-          <span id="anoAtual"></span>
-        </p>
-      </footer>
-    </main>
-    <script src="ns.js"></script>
+  <body class="bg-[#0f0f1b] text-[#f4f4f4] antialiased selection:bg-[#ffcd75] selection:text-[#0f0f1b]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
