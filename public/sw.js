@@ -1,13 +1,9 @@
-const CACHE_NAME = 'numero-secreto-v3-cache-v1';
+const CACHE_NAME = 'numero-secreto-v3-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
-  './favicon.ico',
-  './android-chrome-192x192.png',
-  './android-chrome-512x512.png',
-  './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
